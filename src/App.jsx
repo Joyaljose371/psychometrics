@@ -1,6 +1,6 @@
 // src/App.jsx
 import React, { useEffect, useRef, useState } from "react";
-import { ClipboardList, Calculator, FileText, Home as HomeIcon, ArrowLeft, CircleHelp } from "lucide-react";
+import { ClipboardList, Calculator, FileText, Home as HomeIcon, ArrowLeft, Info } from "lucide-react";
 import Home from "./components/Home";
 import ScoringScreen from "./components/ScoringScreen";
 import StatsScreen from "./components/StatsScreen";
@@ -119,24 +119,25 @@ export default function App() {
 
   // Select the current tour message based on the active step.
   const currentTourStep = tourSteps[tourStep] || tourSteps[0];
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 640;
 
   return (
     <div style={{ background: PAPER, color: INK, minHeight: "100vh", fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
-      <div style={{ borderBottom: `1px solid ${LINE}`, background: CARD, padding: "12px 20px", display: "flex", alignItems: "center", gap: 8 }}>
-        <button ref={brandRef} onClick={() => setScreen("home")} style={{ ...btnGhost, border: "none", fontWeight: 600, fontFamily: mono, color: INK }}><HomeIcon size={16} /> Research helper</button>
-        <div style={{ width: 1, height: 20, background: LINE, margin: "0 4px" }} />
+      <div style={{ borderBottom: `1px solid ${LINE}`, background: CARD, padding: "12px 20px", display: "flex", alignItems: "center", gap: 6, flexWrap: "nowrap", overflowX: "auto" }}>
+        <button ref={brandRef} onClick={() => setScreen("home")} style={{ ...btnGhost, border: "none", fontWeight: 600, fontFamily: mono, color: INK, whiteSpace: "nowrap", flexShrink: 0 }}><HomeIcon size={16} /> Research helper</button>
+        <div style={{ width: 1, height: 20, background: LINE, margin: "0 4px", flexShrink: 0 }} />
         {nav.map((n) => (
           <button
             key={n.id}
             ref={n.id === "scoring" ? scoringRef : n.id === "stats" ? statsRef : n.id === "report" ? reportRef : null}
             onClick={() => setScreen(n.id)}
-            style={{ ...btnGhost, border: "none", color: screen === n.id ? TEAL_DARK : "#4B5A55", fontWeight: screen === n.id ? 600 : 400 }}
+            style={{ ...btnGhost, border: "none", color: screen === n.id ? TEAL_DARK : "#4B5A55", fontWeight: screen === n.id ? 600 : 400, whiteSpace: "nowrap", flexShrink: 0 }}
           >
             <n.icon size={15} /> {n.label}{n.id === "report" && reportEntries.length > 0 ? ` (${reportEntries.length})` : ""}
           </button>
         ))}
-        <button ref={helpRef} onClick={() => setShowGuideModal(true)} style={{ ...btnGhost, border: "none", color: INK, marginLeft: "auto" }}>
-          <CircleHelp size={15} /> Help
+        <button ref={helpRef} onClick={() => setShowGuideModal(true)} style={{ ...btnGhost, border: "none", color: INK, marginLeft: "auto", padding: "8px 10px", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 36, height: 36, flexShrink: 0 }}>
+          <Info size={15} />
         </button>
       </div>
 

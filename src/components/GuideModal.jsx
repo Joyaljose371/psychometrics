@@ -94,7 +94,7 @@ export default function GuideModal({
         )}
       </div>
 
-      {variant === 'tour' && (
+      {variant === 'tour' && !window.matchMedia('(max-width: 640px)').matches && (
         <div style={{ position: 'fixed', top: targetRect ? Math.max(16, targetRect.top - 6) : 16, left: targetRect ? Math.max(16, targetRect.right - 12) : 16, zIndex: 60 }}>
           <div style={{ width: 0, height: 0, borderLeft: '10px solid transparent', borderRight: '10px solid transparent', borderBottom: '14px solid white' }} />
         </div>
